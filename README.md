@@ -1,5 +1,15 @@
 # Gastro Intelligence · Sarrià–Sant Gervasi–Santaló–Galvany
 
+## GitHub Pages (solo consulta)
+
+GitHub Pages no ejecuta `server.py` ni SQLite. Para publicar la interfaz como catálogo de consulta:
+
+1. Con el servidor local y su base actualizados, ejecuta `python3 export_pages.py`.
+2. Sube `data.json`, `app.js`, `styles.css`, `index.html` y `.github/workflows/pages.yml` a la rama `main` de tu repositorio.
+3. En GitHub, abre **Settings → Pages**, elige **GitHub Actions** como fuente y ejecuta el workflow **Deploy Gastro Intelligence to GitHub Pages**.
+
+La web publicada es de solo lectura y muestra el último `data.json` subido. Las altas, cambios y recolección de cartas requieren el servidor Python; Pages no los ejecuta. Para actualización automática, hace falta alojar ese backend en un servicio compatible o crear un workflow programado que recolecte y vuelva a publicar el JSON.
+
 Aplicación web y API REST en Python + SQLite para inteligencia de mercado de restauración y locales comerciales en la zona alta de Barcelona (**Sarrià, Sant Gervasi, Santaló y Galvany**).
 
 ## Qué incluye

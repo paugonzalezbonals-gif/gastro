@@ -3,6 +3,7 @@ let view = 'overview';
 let marketLimit = 60;
 const app = document.querySelector('#app');
 const modal = document.querySelector('#modal');
+const STATIC_PAGES = location.hostname.endsWith('github.io');
 
 const VENUE_LABELS = {
   restaurant: 'Restaurante',
@@ -30,6 +31,14 @@ const money = n =>
   new Intl.NumberFormat('es-ES', { style: 'currency', currency: 'EUR' }).format(n || 0);
 
 const api = async (path, method = 'GET', body) => {
+  if (STATIC_PAGES) {
+    if (path === '/data' && method === 'GET') {
+      const response = await fetch(new URL('data.json', document.baseURI));
+      if (!response.ok) throw Error('No se pudo cargar el catálogo publicado.');
+      return response.json();
+    }
+    throw Error('La versión de GitHub Pages es de consulta. Para editar o sincronizar cartas, usa el servidor Gastro Intelligence.');
+  }
   const r = await fetch('/api' + path, {
     method,
     headers: { 'Content-Type': 'application/json' },
@@ -42,6 +51,9 @@ const api = async (path, method = 'GET', body) => {
 
 const reload = async () => {
   state = await api('/data');
+  if (STATIC_PAGES && !document.querySelector('#pages-notice')) {
+    document.querySelector('main').insertAdjacentHTML('afterbegin', '<div id="pages-notice" class="pages-notice">Versión pública de consulta · Datos de la última exportación</div>');
+  }
 };
 
 function toast(s) {

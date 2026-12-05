@@ -934,3 +934,4 @@ td {
     padding: 14px;
   }
 }
+:root{--pages-note-bg:#f3ece4}.pages-notice{background:var(--pages-note-bg);color:#74583f;padding:9px 18px;text-align:center;font-size:12px;border-bottom:1px solid #e8dccf}
